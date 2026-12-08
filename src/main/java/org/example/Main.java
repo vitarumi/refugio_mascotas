@@ -37,6 +37,7 @@ public class Main {
         System.out.println("Búsqueda 1: " + (encontrada1 != null ? encontrada1.getNombre() : "No encontrada"));
         System.out.println("Búsqueda 2: " + (encontrada2 != null ? encontrada2.getNombre() : "No encontrada"));
     }
+
     public static Mascota buscar(List<Mascota> mascotas, String codigo) {
         for (Mascota m : mascotas) {
             if (m.getCodigo().equalsIgnoreCase(codigo)) {
@@ -46,6 +47,7 @@ public class Main {
         return null;
     }
 
+    //
     public static Mascota buscar(List<Mascota> mascotas, String codigo, String tipo) {
         for (Mascota m : mascotas) {
             if (m.getCodigo().equalsIgnoreCase(codigo) && m.getTipo_Mascota().equalsIgnoreCase(tipo)) {
