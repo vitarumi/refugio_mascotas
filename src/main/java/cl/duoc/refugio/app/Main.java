@@ -1,4 +1,4 @@
-package org.example;
+package cl.duoc.refugio.app;
 
 import cl.duoc.refugio.model.Mascota;
 import cl.duoc.refugio.model.Gato;
