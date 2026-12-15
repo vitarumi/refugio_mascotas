@@ -1,6 +1,7 @@
 module cl.duoc.refugio {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.sql;
 
     opens cl.duoc.refugio.controller to javafx.fxml;
     opens cl.duoc.refugio.model to javafx.base;
