@@ -1,5 +1,7 @@
-package cl.duoc.refugio.dao;
+package cl.duoc.refugio.repository;
 
+import cl.duoc.refugio.dao.MascotaDao;
+import cl.duoc.refugio.dao.MascotaDaoImpl;
 import cl.duoc.refugio.model.Mascota;
 
 import java.sql.SQLException;
@@ -13,8 +15,16 @@ public class MascotaRepository {
         this.mascotaDAO = new MascotaDaoImpl();
     }
 
+    public MascotaRepository(MascotaDao mascotaDAO) {
+        this.mascotaDAO = mascotaDAO;
+    }
+
     public boolean guardar(Mascota mascota) throws SQLException {
-        return mascotaDAO.insertar(mascota);
+        if (mascota.getId() == 0) {
+            return mascotaDAO.insertar(mascota);
+        } else {
+            return mascotaDAO.actualizar(mascota);
+        }
     }
 
     public List<Mascota> obtenerTodas() throws SQLException {
@@ -25,11 +35,7 @@ public class MascotaRepository {
         return mascotaDAO.buscarPorCodigo(codigo);
     }
 
-    public boolean modificar(Mascota mascota) throws SQLException {
-        return mascotaDAO.actualizar(mascota);
-    }
-
-    public boolean borrar(long id) throws SQLException {
+    public boolean eliminar(long id) throws SQLException {
         return mascotaDAO.eliminar(id);
     }
 }
