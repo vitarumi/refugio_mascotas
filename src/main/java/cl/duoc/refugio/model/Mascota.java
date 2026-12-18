@@ -25,8 +25,8 @@ public abstract class Mascota implements Seguible {
     }
 
     public void setNombre(String nombre) {
-        if (codigo == null || codigo.isBlank()) {
-            throw new IllegalArgumentException("El nombre es obligatorio.");
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre no puede estar vacío.");
         }
         this.nombre = nombre.trim();
     }
