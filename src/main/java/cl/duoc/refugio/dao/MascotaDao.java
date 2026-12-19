@@ -4,6 +4,7 @@ import cl.duoc.refugio.model.Mascota;
 import java.sql.SQLException;
 import java.util.List;
 
+// Interfaz que define las operaciones básicas (CRUD y búsqueda) que se pueden hacer con las mascotas en la BD
 public interface MascotaDao {
     List<Mascota> listarTodas() throws SQLException;
     boolean insertar(Mascota mascota) throws SQLException;
