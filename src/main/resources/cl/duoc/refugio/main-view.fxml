@@ -1,65 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="cl.duoc.refugio.controller.MascotaController"
-            prefWidth="850" prefHeight="500">
+<BorderPane prefHeight="500" prefWidth="850" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.refugio.controller.MascotaController">
 
+    <!-- ARRIBA: Título y buscador en tiempo real -->
     <top>
-        <VBox spacing="6">
+        <VBox spacing="8">
             <padding>
-                <Insets top="12" right="15" bottom="8" left="15"/>
+                <Insets bottom="10" left="15" right="15" top="15" />
             </padding>
-            <Label text="Mascotas del Refugio" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
-            <HBox spacing="10" alignment="CENTER_LEFT">
-                <Label text="Buscar:"/>
-                <TextField fx:id="txtBuscar" promptText="Buscar por código o nombre..." HBox.hgrow="ALWAYS"/>
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Mascotas del Refugio" />
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Buscar:" />
+                <TextField fx:id="txtBuscar" promptText="Buscar por código o nombre..." HBox.hgrow="ALWAYS" />
             </HBox>
         </VBox>
     </top>
 
+    <!-- CENTRO: Tabla a la izquierda + Formulario a la derecha -->
     <center>
         <HBox spacing="15">
             <padding>
-                <Insets top="5" right="15" bottom="12" left="15"/>
+                <Insets bottom="15" left="15" right="15" top="5" />
             </padding>
 
-            <TableView fx:id="tblMascotas" HBox.hgrow="ALWAYS" prefWidth="515">
+            <!-- IZQUIERDA: Tabla -->
+            <TableView fx:id="tblMascotas" prefWidth="480" HBox.hgrow="ALWAYS">
                 <columns>
-                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="75"/>
-                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="145"/>
-                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="85"/>
-                    <TableColumn fx:id="colPeso" text="Peso" prefWidth="85"/>
-                    <TableColumn fx:id="colPlazo" text="Seguimiento" prefWidth="115"/>
+                    <TableColumn fx:id="colCodigo" prefWidth="109.0" text="Código" />
+                    <TableColumn fx:id="colNombre" prefWidth="116.0" text="Nombre" />
+                    <TableColumn fx:id="colTipo" prefWidth="129.0" text="Tipo" />
+                    <TableColumn fx:id="colResultado" prefWidth="140.0" text="Resultado" />
                 </columns>
             </TableView>
 
-            <VBox spacing="7" prefWidth="290">
-                <Label text="Datos de la Mascota" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <!-- DERECHA: Formulario -->
+            <VBox prefWidth="310" spacing="10">
+                <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Datos de la Mascota" />
 
-                <Label text="Código:"/>
-                <TextField fx:id="txtCodigo" promptText="Ej: A-01"/>
+                <Label text="Código:" />
+                <TextField fx:id="txtCodigo" promptText="Ej: A-01" />
 
-                <Label text="Nombre:"/>
-                <TextField fx:id="txtNombre" promptText="Ej: Firulais"/>
+                <Label text="Nombre:" />
+                <TextField fx:id="txtNombre" promptText="Ej: Firulais" />
 
-                <Label text="Tipo:"/>
-                <ComboBox fx:id="cmbTipo" promptText="Seleccione tipo" maxWidth="Infinity"/>
+                <Label text="Tipo:" />
+                <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione tipo" />
 
-                <Label text="Peso (kg):"/>
-                <TextField fx:id="txtPeso" promptText="Ej: 12.5"/>
+                <!-- Campos dinámicos de Perro -->
+                <VBox fx:id="boxPerro" managed="false" spacing="5" visible="false">
+                    <Label text="Peso del Perro (kg):" />
+                    <TextField fx:id="txtPesoPerro" promptText="Ej: 12.5" />
+                </VBox>
 
+                <!-- Campos dinámicos de Gato -->
+                <VBox fx:id="boxGato" managed="false" spacing="5" visible="false">
+                    <Label text="Peso del Gato (kg):" />
+                    <TextField fx:id="txtPesoGato" promptText="Ej: 4.2" />
+                </VBox>
+
+                <!-- Botones -->
                 <HBox spacing="8">
-                    <Button text="Guardar" onAction="#onGuardar"/>
-                    <Button text="Limpiar" onAction="#onLimpiar"/>
-                    <Button text="Eliminar" onAction="#onEliminar"/>
+                    <Button fx:id="btnNuevo" onAction="#onNuevo" text="Nuevo" />
+                    <Button fx:id="btnGuardar" onAction="#onGuardar" text="Guardar" />
+                    <Button fx:id="btnCancelar" onAction="#onCancelar" text="Cancelar" />
+                    <Button fx:id="btnEliminar" onAction="#onEliminar" text="Eliminar" />
                 </HBox>
 
-                <Label fx:id="lblMensaje" wrapText="true"/>
+                <!-- Mensajes y confirmación en la misma vista -->
+                <Label fx:id="lblMensaje" style="-fx-text-fill: #c0392b;" wrapText="true" />
             </VBox>
         </HBox>
     </center>

@@ -17,7 +17,7 @@ public class Gato extends Mascota {
 
     public void setPesoKg(BigDecimal pesoKg) {
             if (pesoKg == null || pesoKg.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("El peso debe ser un número positivo.");
+                throw new ValidacionException("El peso debe ser un número positivo.");
         }
         this.pesoKg = pesoKg;
     }

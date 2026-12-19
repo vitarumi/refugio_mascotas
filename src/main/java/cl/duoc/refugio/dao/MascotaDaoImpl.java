@@ -13,8 +13,10 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+// Clase encargada de ejecutar las consultas SQL en la base de datos Oracle
 public class MascotaDaoImpl implements MascotaDao {
 
+    // Trae todas las mascotas de la tabla y las convierte en objetos Perro o Gato
     @Override
     public List<Mascota> listarTodas() throws SQLException {
         List<Mascota> lista = new ArrayList<>();
@@ -41,6 +43,7 @@ public class MascotaDaoImpl implements MascotaDao {
         return lista;
     }
 
+    // Inserta una mascota nueva en la base de datos
     @Override
     public boolean insertar(Mascota mascota) throws SQLException {
         String sql = "INSERT INTO mascota (codigo, nombre, tipo, peso_kl) VALUES (?, ?, ?, ?)";
@@ -62,6 +65,7 @@ public class MascotaDaoImpl implements MascotaDao {
         }
     }
 
+    // Modifica los datos de una mascota existente buscando por su ID
     @Override
     public boolean actualizar(Mascota mascota) throws SQLException {
         String sql = "UPDATE mascota SET codigo = ?, nombre = ?, tipo = ?, peso_kl = ? WHERE id_mascota = ?";
@@ -84,6 +88,7 @@ public class MascotaDaoImpl implements MascotaDao {
         }
     }
 
+    // Elimina una mascota de la base de datos usando su ID
     @Override
     public boolean eliminar(long id) throws SQLException {
         String sql = "DELETE FROM mascota WHERE id_mascota = ?";
@@ -95,6 +100,8 @@ public class MascotaDaoImpl implements MascotaDao {
             return ps.executeUpdate() > 0;
         }
     }
+
+    // Busca una sola mascota por su código (sin importar mayúsculas o minúsculas)
     @Override
     public Mascota buscarPorCodigo(String codigo) throws SQLException {
         String sql = "SELECT id_mascota, codigo, nombre, tipo, peso_kl FROM mascota WHERE UPPER(codigo) = UPPER(?)";
