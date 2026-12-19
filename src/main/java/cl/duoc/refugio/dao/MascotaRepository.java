@@ -12,8 +12,8 @@ public class MascotaRepository {
     private final MascotaDao mascotaDAO;
 
     // Constructor: conecta el repositorio con la implementación real en Oracle
-    public MascotaRepository() {
-        this.mascotaDAO = new MascotaDaoImpl();
+    public MascotaRepository(MascotaDao mascotaDAO) {
+        this.mascotaDAO = mascotaDAO;
     }
 
     // Guarda una mascota nueva en la base de datos

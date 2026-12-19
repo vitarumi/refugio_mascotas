@@ -11,6 +11,7 @@ import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
+import cl.duoc.refugio.model.ValidacionException;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -48,7 +49,11 @@ public class MascotaController {
 
     // Conecté el repositorio de la EA3 para que el controlador nunca hable
     // directo con la base de datos, manteniendo el patrón DAO/Repository.
-    private final MascotaRepository repository = new MascotaRepository();
+    private final MascotaRepository repository;
+
+    public MascotaController(MascotaRepository repository) {
+        this.repository = repository;
+    }
 
     // Uso ObservableList porque avisa automáticamente a la tabla cuando algo cambia.
     private final ObservableList<Mascota> listaMascotas = FXCollections.observableArrayList();
@@ -172,7 +177,7 @@ public class MascotaController {
             recargarTabla();
             limpiarFormulario();
 
-        } catch (IllegalArgumentException e) {
+        } catch (ValidacionException e) {
             // Capturo las validaciones del modelo (por ejemplo, peso negativo o cero).
             mostrarMensaje(e.getMessage(), true);
         } catch (SQLException e) {
